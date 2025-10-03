@@ -1,0 +1,119 @@
+eturn 0;
+        trim_newline(buf);
+        if (buf[0] == '\0') { puts("Entrada vacia. Intentalo de nuevo."); continue; }
+        val = strtod(buf, &end);
+        if (end == buf || *end != '\0') { puts("Debes ingresar un numero valido (usa punto decimal)."); continue; }
+        if (val < min_allowed || val > max_allowed) {
+            printf("El valor debe estar entre %.2f y %.2f.\n", min_allowed, max_allowed);
+            continue;
+        }
+        *out = val;
+        return 1;
+    }
+}
+
+void read_string(const char *prompt, char *out, size_t out_sz) {
+    while (1) {
+        printf("%s", prompt);
+        if (!fgets(out, (int)out_sz, stdin)) { out[0] = '\0'; return; }
+        trim_newline(out);
+        if (out[0] == '\0') { puts("El nombre no puede estar vacio."); continue; }
+        return;
+    }
+}
+
+void register_product(Product *p) {
+    puts("\n=== Registrar / Actualizar producto ===");
+    read_int("ID del producto: ", 1, 1000000000, &p->id);
+    read_string("Nombre del producto: ", p->name, sizeof(p->name));
+    read_int("Cantidad en stock: ", 0, 1000000000, &p->stock);
+    read_double("Precio unitario ($): ", 0.0, 1e12, &p->price);
+    p->registered = 1;
+    puts("Producto registrado/actualizado correctamente.\n");
+}
+
+void show_info(const Product *p) {
+    puts("\n=== Informacion del producto ===");
+    if (!p->registered) {
+        puts("No hay producto registrado todavia.");
+        return;
+    }
+    printf("ID: %d\nNombre: %s\nStock actual: %d\nPrecio unitario: $%.2f\n", p->id, p->name, p->stock, p->price);
+    printf("Unidades vendidas: %lld\nGanancias acumuladas: $%.2f\n", p->units_sold, p->revenue);
+    puts("");
+}
+
+void restock(Product *p) {
+    puts("\n=== Reabastecer producto ===");
+    if (!p->registered) { puts("Primero registra un producto."); return; }
+    int add = 0;
+    read_int("Unidades a agregar: ", 1, 1000000000, &add);
+    p->stock += add;
+    printf("Reabastecimiento exitoso. Nuevo stock: %d\n\n", p->stock);
+}
+
+void sell(Product *p) {
+    puts("\n=== Venta de producto ===");
+    if (!p->registered) { puts("Primero registra un producto."); return; }
+    if (p->stock <= 0) { puts("No hay stock disponible."); return; }
+
+    int qty = 0;
+    read_int("Unidades a vender: ", 1, 1000000000, &qty);
+
+    if (qty > p->stock) {
+        printf("Stock insuficiente. Stock actual: %d. No se realizo la venta.\n\n", p->stock);
+        return;
+    }
+
+    double discount_pct = 0.0;
+    read_double("Descuento (% 0-100) para esta venta: ", 0.0, 100.0, &discount_pct);
+
+    double unit_price = p->price * (1.0 - discount_pct / 100.0);
+    double sale_total = unit_price * (double)qty;
+
+    p->stock -= qty;
+    p->units_sold += qty;
+    p->revenue += sale_total;
+
+    printf("Venta realizada: %d x $%.2f = $%.2f (descuento aplicado: %.2f%%)\n", qty, unit_price, sale_total, discount_pct);
+    printf("Stock restante: %d | Ganancias acumuladas: $%.2f\n\n", p->stock, p->revenue);
+}
+
+void show_menu(void) {
+    puts("===================================");
+    puts("   Sistema de Gestion de Producto  ");
+    puts("===================================");
+    puts("1) Registrar/Actualizar producto");
+    puts("2) Vender unidades");
+    puts("3) Reabastecer stock");
+    puts("4) Consultar informacion");
+    puts("5) Mostrar ganancias");
+    puts("6) Salir");
+}
+
+int main(void) {
+    Product product = {0};
+    int option = 0;
+    do {
+        show_menu();
+        if (!read_int("Elige una opcion (1-6): ", 1, 6, &option)) {
+            puts("Error de entrada. Saliendo...");
+            break;
+        }
+        switch (option) {
+            case 1: register_product(&product); break;
+            case 2: sell(&product); break;
+            case 3: restock(&product); break;
+            case 4: show_info(&product); break;
+            case 5:
+                puts("\n=== Ganancias ===");
+                if (!product.registered) puts("No hay producto registrado todavia.");
+                else printf("Ganancias acumuladas: $%.2f\n\n", product.revenue);
+                break;
+            case 6: puts("Saliendo del programa. Hasta luego!"); break;
+            default: puts("Opcion no valida.");
+        }
+    } while (option != 6);
+
+    return 0;
+}
