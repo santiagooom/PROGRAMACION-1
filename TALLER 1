@@ -1,4 +1,53 @@
-eturn 0;
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+
+#define NAME_MAX 80
+
+typedef struct {
+    int id;
+    char name[NAME_MAX];
+    int stock;
+    double price;
+    int registered;
+    long long units_sold;
+    double revenue;
+} Product;
+
+static void trim_newline(char *s) {
+    if (!s) return;
+    size_t n = strlen(s);
+    if (n && s[n - 1] == '\n') s[n - 1] = '\0';
+}
+
+int read_int(const char *prompt, int min_allowed, int max_allowed, int *out) {
+    char buf[256];
+    char *end;
+    long val;
+    while (1) {
+        if (prompt) printf("%s", prompt);
+        if (!fgets(buf, sizeof(buf), stdin)) return 0;
+        trim_newline(buf);
+        if (buf[0] == '\0') { puts("Entrada vacia. Intentalo de nuevo."); continue; }
+        val = strtol(buf, &end, 10);
+        if (end == buf || *end != '\0') { puts("Debes ingresar un numero entero valido."); continue; }
+        if (val < min_allowed || val > max_allowed) {
+            printf("El valor debe estar entre %d y %d.\n", min_allowed, max_allowed);
+            continue;
+        }
+        *out = (int)val;
+        return 1;
+    }
+}
+
+int read_double(const char *prompt, double min_allowed, double max_allowed, double *out) {
+    char buf[256];
+    char *end;
+    double val;
+    while (1) {
+        if (prompt) printf("%s", prompt);
+        if (!fgets(buf, sizeof(buf), stdin)) return 0;
         trim_newline(buf);
         if (buf[0] == '\0') { puts("Entrada vacia. Intentalo de nuevo."); continue; }
         val = strtod(buf, &end);
