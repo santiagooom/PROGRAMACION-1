@@ -1,0 +1,103 @@
+#include <stdio.h>
+
+int main(void) {
+    // DECLARACION DE VARIABLES
+    float e1m1, e1m2, e1m3;
+    float e2m1, e2m2, e2m3;
+    float e3m1, e3m2, e3m3;
+    float e4m1, e4m2, e4m3;
+    float e5m1, e5m2, e5m3;
+
+    // ENTRADA DE DATOS CON VALIDACION [0..10]
+    do { printf("Estudiante 1 - Materia 1 [0..10]: "); scanf("%f",&e1m1); } while(e1m1<0||e1m1>10);
+    do { printf("Estudiante 1 - Materia 2 [0..10]: "); scanf("%f",&e1m2); } while(e1m2<0||e1m2>10);
+    do { printf("Estudiante 1 - Materia 3 [0..10]: "); scanf("%f",&e1m3); } while(e1m3<0||e1m3>10);
+
+    do { printf("Estudiante 2 - Materia 1 [0..10]: "); scanf("%f",&e2m1); } while(e2m1<0||e2m1>10);
+    do { printf("Estudiante 2 - Materia 2 [0..10]: "); scanf("%f",&e2m2); } while(e2m2<0||e2m2>10);
+    do { printf("Estudiante 2 - Materia 3 [0..10]: "); scanf("%f",&e2m3); } while(e2m3<0||e2m3>10);
+
+    do { printf("Estudiante 3 - Materia 1 [0..10]: "); scanf("%f",&e3m1); } while(e3m1<0||e3m1>10);
+    do { printf("Estudiante 3 - Materia 2 [0..10]: "); scanf("%f",&e3m2); } while(e3m2<0||e3m2>10);
+    do { printf("Estudiante 3 - Materia 3 [0..10]: "); scanf("%f",&e3m3); } while(e3m3<0||e3m3>10);
+
+    do { printf("Estudiante 4 - Materia 1 [0..10]: "); scanf("%f",&e4m1); } while(e4m1<0||e4m1>10);
+    do { printf("Estudiante 4 - Materia 2 [0..10]: "); scanf("%f",&e4m2); } while(e4m2<0||e4m2>10);
+    do { printf("Estudiante 4 - Materia 3 [0..10]: "); scanf("%f",&e4m3); } while(e4m3<0||e4m3>10);
+
+    do { printf("Estudiante 5 - Materia 1 [0..10]: "); scanf("%f",&e5m1); } while(e5m1<0||e5m1>10);
+    do { printf("Estudiante 5 - Materia 2 [0..10]: "); scanf("%f",&e5m2); } while(e5m2<0||e5m2>10);
+    do { printf("Estudiante 5 - Materia 3 [0..10]: "); scanf("%f",&e5m3); } while(e5m3<0||e5m3>10);
+
+    // PROMEDIOS, MAXIMOS Y MINIMOS POR ESTUDIANTE
+    float promE1=(e1m1+e1m2+e1m3)/3.0, maxE1=e1m1, minE1=e1m1;
+    if(e1m2>maxE1)maxE1=e1m2; if(e1m3>maxE1)maxE1=e1m3;
+    if(e1m2<minE1)minE1=e1m2; if(e1m3<minE1)minE1=e1m3;
+
+    float promE2=(e2m1+e2m2+e2m3)/3.0, maxE2=e2m1, minE2=e2m1;
+    if(e2m2>maxE2)maxE2=e2m2; if(e2m3>maxE2)maxE2=e2m3;
+    if(e2m2<minE2)minE2=e2m2; if(e2m3<minE2)minE2=e2m3;
+
+    float promE3=(e3m1+e3m2+e3m3)/3.0, maxE3=e3m1, minE3=e3m1;
+    if(e3m2>maxE3)maxE3=e3m2; if(e3m3>maxE3)maxE3=e3m3;
+    if(e3m2<minE3)minE3=e3m2; if(e3m3<minE3)minE3=e3m3;
+
+    float promE4=(e4m1+e4m2+e4m3)/3.0, maxE4=e4m1, minE4=e4m1;
+    if(e4m2>maxE4)maxE4=e4m2; if(e4m3>maxE4)maxE4=e4m3;
+    if(e4m2<minE4)minE4=e4m2; if(e4m3<minE4)minE4=e4m3;
+
+    float promE5=(e5m1+e5m2+e5m3)/3.0, maxE5=e5m1, minE5=e5m1;
+    if(e5m2>maxE5)maxE5=e5m2; if(e5m3>maxE5)maxE5=e5m3;
+    if(e5m2<minE5)minE5=e5m2; if(e5m3<minE5)minE5=e5m3;
+
+    // PROMEDIOS, MAXIMOS, MINIMOS Y APROBADOS POR MATERIA
+    float promM1=(e1m1+e2m1+e3m1+e4m1+e5m1)/5.0;
+    float promM2=(e1m2+e2m2+e3m2+e4m2+e5m2)/5.0;
+    float promM3=(e1m3+e2m3+e3m3+e4m3+e5m3)/5.0;
+
+    float maxM1=e1m1,minM1=e1m1;
+    if(e2m1>maxM1)maxM1=e2m1; if(e3m1>maxM1)maxM1=e3m1; if(e4m1>maxM1)maxM1=e4m1; if(e5m1>maxM1)maxM1=e5m1;
+    if(e2m1<minM1)minM1=e2m1; if(e3m1<minM1)minM1=e3m1; if(e4m1<minM1)minM1=e4m1; if(e5m1<minM1)minM1=e5m1;
+
+    float maxM2=e1m2,minM2=e1m2;
+    if(e2m2>maxM2)maxM2=e2m2; if(e3m2>maxM2)maxM2=e3m2; if(e4m2>maxM2)maxM2=e4m2; if(e5m2>maxM2)maxM2=e5m2;
+    if(e2m2<minM2)minM2=e2m2; if(e3m2<minM2)minM2=e3m2; if(e4m2<minM2)minM2=e4m2; if(e5m2<minM2)minM2=e5m2;
+
+    float maxM3=e1m3,minM3=e1m3;
+    if(e2m3>maxM3)maxM3=e2m3; if(e3m3>maxM3)maxM3=e3m3; if(e4m3>maxM3)maxM3=e4m3; if(e5m3>maxM3)maxM3=e5m3;
+    if(e2m3<minM3)minM3=e2m3; if(e3m3<minM3)minM3=e3m3; if(e4m3<minM3)minM3=e4m3; if(e5m3<minM3)minM3=e5m3;
+
+    int aprM1=0,repM1=0,aprM2=0,repM2=0,aprM3=0,repM3=0;
+    if(e1m1>=6)aprM1++;else repM1++;
+    if(e2m1>=6)aprM1++;else repM1++;
+    if(e3m1>=6)aprM1++;else repM1++;
+    if(e4m1>=6)aprM1++;else repM1++;
+    if(e5m1>=6)aprM1++;else repM1++;
+
+    if(e1m2>=6)aprM2++;else repM2++;
+    if(e2m2>=6)aprM2++;else repM2++;
+    if(e3m2>=6)aprM2++;else repM2++;
+    if(e4m2>=6)aprM2++;else repM2++;
+    if(e5m2>=6)aprM2++;else repM2++;
+
+    if(e1m3>=6)aprM3++;else repM3++;
+    if(e2m3>=6)aprM3++;else repM3++;
+    if(e3m3>=6)aprM3++;else repM3++;
+    if(e4m3>=6)aprM3++;else repM3++;
+    if(e5m3>=6)aprM3++;else repM3++;
+
+    // SALIDAS
+    printf("\n======||======\ PROMEDIO / MAX / MIN POR ESTUDIANTE ======||======\n");
+    printf("Est 1: prom=%.2f max=%.2f min=%.2f\n",promE1,maxE1,minE1);
+    printf("Est 2: prom=%.2f max=%.2f min=%.2f\n",promE2,maxE2,minE2);
+    printf("Est 3: prom=%.2f max=%.2f min=%.2f\n",promE3,maxE3,minE3);
+    printf("Est 4: prom=%.2f max=%.2f min=%.2f\n",promE4,maxE4,minE4);
+    printf("Est 5: prom=%.2f max=%.2f min=%.2f\n",promE5,maxE5,minE5);
+
+    printf("\n======||======\ PROMEDIO / MAX / MIN / APROBADOS / REPROBADOS POR MATERIA ======||======\\n");
+    printf("Mat 1: prom=%.2f max=%.2f min=%.2f | Aprob=%d Reprob=%d\n",promM1,maxM1,minM1,aprM1,repM1);
+    printf("Mat 2: prom=%.2f max=%.2f min=%.2f | Aprob=%d Reprob=%d\n",promM2,maxM2,minM2,aprM2,repM2);
+    printf("Mat 3: prom=%.2f max=%.2f min=%.2f | Aprob=%d Reprob=%d\n",promM3,maxM3,minM3,aprM3,repM3);
+
+    return 0;
+}
